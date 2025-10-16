@@ -1,35 +1,57 @@
-<form th:action="@{/admin}" th:object="${user}" method="post">
-    <input type="hidden" th:field="*{id}"/>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 text-center fw-bold text-primary">Форма пользователя</h4>
 
-    <div>
-        <label>Name:</label>
-        <input th:field="*{name}"/>
+                    <form th:action="@{/admin}" th:object="${user}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Имя</label>
+                            <input th:field="*{name}" class="form-control rounded-3"
+                                   placeholder="Введите имя" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Возраст</label>
+                            <input th:field="*{age}" type="number" class="form-control rounded-3"
+                                   placeholder="Введите возраст" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input th:field="*{email}" type="email" class="form-control rounded-3"
+                                   placeholder="Введите email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Пароль</label>
+                            <input th:field="*{password}" type="password" class="form-control rounded-3"
+                                   placeholder="Введите пароль" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold d-block">Роли</label>
+                            <div class="form-check form-check-inline">
+                                <input type="checkbox" th:field="*{roles}" value="USER"
+                                       class="form-check-input" id="roleUser">
+                                <label class="form-check-label" for="roleUser">USER</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input type="checkbox" th:field="*{roles}" value="ADMIN"
+                                       class="form-check-input" id="roleAdmin">
+                                <label class="form-check-label" for="roleAdmin">ADMIN</label>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 shadow-sm">
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div>
-        <label>Age:</label>
-        <input th:field="*{age}" type="number"/>
-    </div>
-
-    <div>
-        <label>Email:</label>
-        <input th:field="*{email}" type="email"/>
-    </div>
-
-    <div>
-        <label>Password:</label>
-        <input th:field="*{password}" type="password"/>
-    </div>
-
-    <div>
-        <label>Roles:</label>
-        <label>
-            <input type="checkbox" th:field="*{roles}" value="USER"/> USER
-        </label>
-        <label>
-            <input type="checkbox" th:field="*{roles}" value="ADMIN"/> ADMIN
-        </label>
-    </div>
-
-    <button type="submit">Save</button>
-</form>
+</div>

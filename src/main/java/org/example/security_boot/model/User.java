@@ -18,14 +18,11 @@ public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
     private String name;
-
     private int age;
 
     @Column(unique = true, nullable = false)
     private String email;
-
     private String password;
 
     @ElementCollection(fetch = FetchType.EAGER)

@@ -41,7 +41,7 @@ public class AdminController {
         return "user-form";
     }
 
-    @GetMapping("/delete/{id}")
+    @DeleteMapping("/delete/{id}")
     public String delete(@PathVariable("id") UUID id) {
         service.deleteById(id);
         return "redirect:/admin";

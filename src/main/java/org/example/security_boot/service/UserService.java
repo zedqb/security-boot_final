@@ -1,5 +1,6 @@
 package org.example.security_boot.service;
 
+import org.example.security_boot.dto.*;
 import org.example.security_boot.model.User;
 import java.util.List;
 import java.util.Optional;
@@ -14,4 +15,12 @@ public interface UserService {
     void save(User user);
 
     void deleteById(UUID id);
+
+    GetUsersResponse getUsers();
+
+    CreateUserResponse createUser(CreateUserRequest request);
+
+    UserResponse getUser(UUID id);
+
+    UserUpdateResponse updateUser(UUID id, UserUpdateRequest request);
 }
